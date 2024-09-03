@@ -1,4 +1,6 @@
-# agx 机械臂(noetic)
+# AgileX Robotic Arm (noetic)
+
+[CN](README(EN).md)
 
 ![ubuntu](https://img.shields.io/badge/Ubuntu-20.04-orange.svg)
 
@@ -8,9 +10,9 @@ Test:
 |---|---|
 |![noeti](https://img.shields.io/badge/ros-noetic-blue.svg)|![Pass](https://img.shields.io/badge/Pass-blue.svg)|
 
-## 安装方法
+## Installation
 
-### 安装依赖
+### Install dependencies
 
 ```shell
 pip3 install python-can
@@ -20,117 +22,113 @@ pip3 install python-can
 pip3 install piper_sdk
 ```
 
-## 快速使用
+## Quick Start
 
-### 使能can模块
+### Enable CAN module
 
-首先需要设置好shell脚本参数
+First, you need to set up the shell script parameters.
 
-#### 单条机械臂
+#### Single robotic arm
 
-##### pc只插入一个usb转can模块
+##### PC with Only One USB-to-CAN Module Inserted
 
-- **此处使用`can_activate.sh`脚本**
+- **Use the `can_activate.sh` **
 
-直接执行
+Directly run:
 
 ```bash
 bash can_activate.sh can0 1000000
 ```
 
-##### pc插入多个usb转can模块
+##### PC with Multiple USB-to-CAN Modules Inserted
 
-- **此处使用`can_activate.sh`脚本**
+- **Use the `can_activate.sh` **
 
-拔掉所有can模块
+Disconnect all CAN modules.
 
-只将连接到机械臂的can模块插入PC，执行
+Only connect the CAN module linked to the robotic arm to the PC, and then run the script.
 
 ```shell
 sudo ethtool -i can0 | grep bus
 ```
 
-并记录下`bus-info`的数值例如`1-2:1.0`
+and record the `bus-info` value, for example, `1-2:1.0`.
 
-ps:**一般第一个插入的can模块会默认是can0，如果没有查询到can可以使用`bash find_all_can_port.sh`来查看刚才usb地址对应的can名称**
+**Note: Generally, the first inserted CAN module defaults to `can0`. If the CAN interface is not found, use `bash find_all_can_port.sh` to check the CAN names corresponding to the USB addresses.**
 
-假设上面的操作记录的`bus-info`数值为`1-2:1.0`
+Assuming the recorded `bus-info` value from the above operation is `1-2:1.0`.
 
-然后执行,查看can设备是否激活成功
+Then execute the command to check if the CAN device has been successfully activated.
 
 ```bash
 bash can_activate.sh can_piper 1000000 "1-2:1.0"
 ```
 
-ps:**此处的意思是，1-2:1.0硬件编码的usb端口插入的can设备，名字被重命名为can_piper，波特率为1000000，并激活**
+**Note: This means that the CAN device connected to the USB port with hardware encoding `1-2:1.0` is renamed to `can_piper`, set to a baud rate of 1,000,000, and activated.**
 
-然后执行`ifconfig`查看是否有`can_piper`，如果有则can模块设置成功
+Then run`ifconfig` to check if `can_piper` appears. If it does, the CAN module has been successfully configured.
 
-#### 两对机械臂(四条)
+#### Two Pairs of Robotic Arms (Four Arms)
 
-如果是四条机械臂，也就是两对主从机械臂
+For four robotic arms, which means two pairs of master-slave robotic arms:
 
-- **此处使用`can_config.sh`脚本**
+- **Use the `can_config.sh` script here**
 
-在`can_config.sh`中，`EXPECTED_CAN_COUNT`参数一般设置为`2`，因为四条机械臂使用两个can模块
+In the `can_config.sh` , set the `EXPECTED_CAN_COUNT` parameter to `2`, as four robotic arms use two CAN modules.
 
-然后将两个can模块中的其中一个(一般第一个插入左臂所在的模块)单独插入PC，执行
+Then, insert one of the two CAN modules (usually the one connected to the left arm) into the PC alone and execute the script.
 
 ```shell
 sudo ethtool -i can0 | grep bus
 ```
 
-并记录下`bus-info`的数值例如`1-2:1.0`
+and record the `bus-info` value, for example, `1-2:1.0`.
 
-接着插入下一个can模块，注意不可以与上次can模块插入的usb口相同，然后执行
+Next, insert the second CAN module, ensuring it is connected to a different USB port than the one used previously, and then execute the script.
 
 ```shell
 sudo ethtool -i can1 | grep bus
 ```
 
-ps:**一般第一个插入的can模块会默认是can0，第二个为can1，如果没有查询到can可以使用`bash find_all_can_port.sh`来查看刚才usb地址对应的can名称**
+**Note: Generally, the first inserted CAN module defaults to `can0`, and the second one to `can1`. If the CAN interfaces are not found, use `bash find_all_can_port.sh` to check the CAN names corresponding to the USB addresses.**
 
-假设上面的操作记录的`bus-info`数值分别为`1-2:1.0`、`1-4:1.0`
+Assuming the recorded `bus-info` values are `1-2:1.0` and `1-4:1.0`, replace the parameters inside the double quotes in `USB_PORTS["1-9:1.0"]="can_left:1000000"` with `1-2:1.0`.
 
-则将下面的`USB_PORTS["1-9:1.0"]="can_left:1000000"`的中括号内部的双引号内部的参数换为`1-2:1.0`
-
-另一个同理
+Similarly, update the other one
 
 `USB_PORTS["1-5:1.0"]="can_right:1000000"` -> `USB_PORTS["1-4:1.0"]="can_right:1000000"`
 
-ps:**此处的意思是，1-2:1.0硬件编码的usb端口插入的can设备，名字被重命名为can_left，波特率为1000000，并激活**
+**Note: This means that the CAN device connected to the USB port with hardware encoding `1-2:1.0` is renamed to `can_left`, set to a baud rate of 1,000,000, and activated.**
 
-然后执行`bash can_config.sh`,查看终端输出是否激活成功
+Then execute `bash can_config.sh` and check the terminal output to see if the activation was successful.
 
-然后执行`ifconfig`查看是不是有`can_left`和`can_right`，如果有则can模块设置成功
+Afterward, run `ifconfig` to verify if `can_left` and `can_right` appear. If they do, the CAN modules have been successfully configured.
 
-### 运行节点
+#### Running the Node
 
-#### 单个机械臂
-
-节点名`piper_ctrl_single_node.py`
+Node name:`piper_ctrl_single_node.py`
 
 param
 
 ```shell
-can_port:要打开的can路由名字
-auto_enable:是否自动使能，True则开启程序就自动使能
-# 注意这个设置为False，中断程序后再启动节点，机械臂会保持上次启动程序的状态
-# 若上次启动程序机械臂状态为使能，则中断程序后再启动节点，机械臂仍为使能
-# 若上次启动程序机械臂状态为失能，则中断程序后再启动节点，机械臂仍为失能
-girpper_exist:是否有末端夹爪，True则说明有末端夹爪，会开启夹爪控制
-rviz_ctrl_flag:是否使用rviz来发送关节角消息，True则接收rviz发送的关节角消息
-#由于rviz中的joint7范围是[0,0.04]，而真实夹爪行程为0.08m，打开rviz控制后会将rviz发出的joint7乘2倍
+can_port:he name of the CAN route to open.
+auto_enable: Whether to automatically enable the system. If True, the system will automatically enable upon starting the program.
+#  Set this to False if you want to manually control the enable state. If the program is interrupted and then restarted, the robotic arm will maintain the state it had during the last run.
+# If the arm was enabled, it will remain enabled after restarting.
+# If the arm was disabled, it will remain disabled after restarting.
+girpper_exist:Indicates if there is an end-effector gripper. If True, the gripper control will be enabled.
+rviz_ctrl_flag: Whether to use RViz to send joint angle messages. If True, the system will receive joint angle messages sent by rViz.
+# Since the joint 7 range in RViz is [0,0.04], but the actual gripper travel is 0.08m, joint 7 values sent by RViz will be multiplied by 2 when controlling the gripper.
 ```
 
-`start_single_piper_rviz.launch`如下:
+`start_single_piper_rviz.launch`:
 
 ```xml
 <launch>
   <arg name="can_port" default="can0" />
   <arg name="auto_enable" default="true" />
   <include file="$(find piper_description)/launch/display_xacro.launch"/>
-  <!-- 启动机械臂节点 -->
+  <!-- Start robotic arm node-->
   <node name="piper_ctrl_single_node" pkg="piper" type="piper_ctrl_single_node.py" output="screen">
     <param name="can_port" value="$(arg can_port)" />
     <param name="auto_enable" value="$(arg auto_enable)" />
@@ -141,14 +139,14 @@ rviz_ctrl_flag:是否使用rviz来发送关节角消息，True则接收rviz发�
 </launch>
 ```
 
-`start_single_piper.launch`如下:
+`start_single_piper.launch`:
 
 ```xml
 <launch>
   <arg name="can_port" default="can0" />
   <arg name="auto_enable" default="true" />
   <!-- <include file="$(find piper_description)/launch/display_xacro.launch"/> -->
-  <!-- 启动机械臂节点 -->
+  <!-- Start robotic arm node -->
   <node name="piper_ctrl_single_node" pkg="piper" type="piper_ctrl_single_node.py" output="screen">
     <param name="can_port" value="$(arg can_port)" />
     <param name="auto_enable" value="$(arg auto_enable)" />
@@ -159,32 +157,32 @@ rviz_ctrl_flag:是否使用rviz来发送关节角消息，True则接收rviz发�
 </launch>
 ```
 
-启动控制节点
+Start control node
 
 ```shell
-# 启动节点
+# Start node
 roscore
 rosrun piper piper_ctrl_single_node.py _can_port:=can0 _mode:=0
-# 启动launch
+# Start launch
 roslaunch piper start_single_piper.launch can_port:=can0 auto_enable:=true
-# 或，会以默认参数运行
+# Or,the node can be run with default parameters
 roslaunch piper start_single_piper.launch
-# 也可以用rviz开启控制,需要更改的参数如上
+# You can also use RViz to enable control by adjusting the parameters as described above.
 roslaunch piper start_single_piper_rviz.launch
 ```
 
-#### 多个机械臂
+#### Multiple Robotic Arms
 
-##### 读取主从臂消息，不控制从臂
+##### Read master-slave arm messages without controlling the slave arm
 
-`start_ms_piper.launch` 文件如下：
+`start_ms_piper.launch`：
 
 ```xml
 <launch>
-  <!-- 定义 mode 参数，默认值为 0,读取主从臂的消息，并转发到ROS -->
+  <!-- Define the `mode` parameter, with a default value of `0`. This mode will read the master-slave arm messages and forward them to ROS. -->
   <arg name="mode" default="0" />
   <arg name="auto_enable" default="true" />
-  <!-- 启动左侧机械臂节点 -->
+   <!-- Start the left-side robotic arm node -->
     <node name="$(anon piper_left)" pkg="piper" type="piper_start_ms_node.py" output="screen">
       <param name="can_port" value="can_left" />
       <param name="mode" value="$(arg mode)" />
@@ -193,7 +191,7 @@ roslaunch piper start_single_piper_rviz.launch
       <remap from="/master/joint_states" to="/master/joint_left" />
     </node>
 
-  <!-- 启动右侧机械臂节点 -->
+  <!-- Start the right-side robotic arm node -->
     <node name="$(anon piper_right)" pkg="piper" type="piper_start_ms_node.py" output="screen">
       <param name="can_port" value="can_right" />
       <param name="mode" value="$(arg mode)" />
@@ -204,20 +202,20 @@ roslaunch piper start_single_piper_rviz.launch
 </launch>
 ```
 
-启动节点，主要使用launch启动左右侧臂
+Start the node, mainly using `launch` to start both the left and right side arms.
 
 ```shell
-# 采集数据时，读取主从臂的消息，此处auto_enable参数设定可去掉
+# When collecting data, read the master-slave arm messages. In this case, the `auto_enable` parameter setting can be removed.
 roslaunch piper start_ms_piper.launch mode:=0 auto_enable:=true
 ```
 
-然后执行
+and run
 
 ```shell
 rostopic list
 ```
 
-有如下几个topic：
+There are several topics available, such as：
 
 ```shell
 /arm_status
@@ -227,24 +225,24 @@ rostopic list
 /puppet/joint_right
 ```
 
-其中`/master/joint_left`、`/master/joint_right`、`/puppet/joint_left`、`/puppet/joint_right`可以读取到主臂和从臂的消息
+Among these topics, `/master/joint_left`, `/master/joint_right`, `/puppet/joint_left`, and `/puppet/joint_right` can be used to read messages from the master and slave arms.
 
-##### 通过节点控制从臂
+##### Control the Slave Arm via the Node
 
-**先将主臂的航插断开！！！**
+**First, disconnect the main arm's connector!!!**
 
 ```shell
-# 控制两条从臂，此处auto_enable参数设定可去掉
+# To control both slave arms, you can remove the `auto_enable` parameter setting.
 roslaunch piper start_ms_piper.launch mode:=1 auto_enable:=true
 ```
 
-然后执行
+and run
 
 ```shell
 rostopic list
 ```
 
-有如下几个topic：
+There are several topics:
 
 ```shell
 /arm_status
@@ -259,20 +257,20 @@ rostopic list
 
 其中，`/master/joint_left`、`/master/joint_right`是用来外部控制的topic，进而控制从臂
 
-***如何不通过终端打印判断使能: 确认发送了使能消息后，用手摇动以下机械臂，如果无法运动关节，说明关节上电，使能成功**
+**How to verify enabling without terminal output: After sending the enable message, manually move the robotic arm. If the joints cannot be moved, it indicates that the joints are powered and enabling was successful.**
 
-## 注意事项
+## Note
 
-- 需要先激活can设备，并且设置正确的波特率，才可以读取机械臂消息或者控制机械臂
-- **想要用ros控制两条从机械臂，需要先将主臂的航插拔掉！！！**
-- 在节点参数mode为1的情况下`/master/joint_left`、`/master/joint_right`、`/puppet/joint_left`、`/puppet/joint_right`仅仅为数据topic，只需要读取，一般这种模式下，主臂和从臂的can是连通的
-- 在节点参数mode为0的情况下，`/master/joint_left`、`/master/joint_right`为控制从臂的topic，`/puppet/joint_left`、`/puppet/joint_right`为从臂反馈，想要给`/master/joint_left`、`/master/joint_right`发送数据运动从臂之前，必须要给`/enable_flag`topic 发送true
+- You need to activate the CAN device and set the correct baud rate before you can read messages from or control the robotic arm.
+- **To control two slave robotic arms using ROS, you must first disconnect the main arm's connector!!!**
+- When the node parameter `mode` is set to `1`, the topics `/master/joint_left`, `/master/joint_right`, `/puppet/joint_left`, and `/puppet/joint_right` are data topics only. You only need to read from them. Typically, in this mode, the CAN communication between the master and slave arms is established.
+- When the node parameter `mode` is set to `0`, `/master/joint_left` and `/master/joint_right` are topics for controlling the slave arms, while `/puppet/joint_left` and `/puppet/joint_right` are for feedback from the slave arms. To send movement commands to the slave arms via `/master/joint_left` and `/master/joint_right`, you must first send `true` to the `/enable_flag` topic.
 
-### piper自定义消息
+### piper Custom Messages
 
-ros功能包`piper_msgs`
+ros package `piper_msgs`
 
-机械臂自身状态反馈消息，对应can协议中`id=0x2A1`的反馈消息
+ **Robotic Arm Status Feedback Message**: Corresponds to the feedback message with `id=0x2A1` in the CAN protocol.
 
 `PiperStatusMsg.msg`
 
@@ -298,7 +296,7 @@ bool communication_status_joint_5
 bool communication_status_joint_6
 ```
 
-机械臂末端位姿控制，注意:有些奇异点无法到达
+End-effector pose control: Note that some singularities may be unreachable.
 
 `PosCmd.msg`
 
@@ -314,14 +312,14 @@ int32 mode1
 int32 mode2
 ```
 
-## 使用仿真
+## Simulation
 
 `display_xacro.launch` 打开rviz
 
-运行后会发布`/joint_states`,可以通过`rostopic echo /joint_states` 查看
+After running, the `/joint_states` topic will be published. You can view it by /joint_states:
 
 ![ ](./asserts/pictures/tostopic_list.jpg)
 
-同时会弹出两个页面如下，滑动条数值对应`/joint_states`数值，拖动滑动条可以改变其数值，rviz中的模型也会随动
+Two windows will appear simultaneously as follows. The slider values correspond to the `/joint_states` values. Dragging the sliders will change these values, and the model in rviz will update accordingly.
 
 ![ ](./asserts/pictures/piper_rviz.jpg)

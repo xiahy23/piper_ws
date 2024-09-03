@@ -1,4 +1,12 @@
-# agx 机械臂
+# agx 机械臂(noetic)
+
+![ubuntu](https://img.shields.io/badge/Ubuntu-20.04-orange.svg)
+
+Test:
+
+|PYTHON |STATE|
+|---|---|
+|![foxy](https://img.shields.io/badge/ros-foxy-blue.svg)|![Pass](https://img.shields.io/badge/Pass-blue.svg)|
 
 ## 安装方法
 

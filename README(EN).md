@@ -23,7 +23,7 @@ First, you need to set up the shell script parameters.
 
 ##### PC with Only One USB-to-CAN Module Inserted
 
-- **Use the `can_activate.sh` **
+- **Use the `can_activate.sh` script **
 
 Directly run:
 
@@ -33,7 +33,7 @@ bash can_activate.sh can0 1000000
 
 ##### PC with Multiple USB-to-CAN Modules Inserted
 
-- **Use the `can_activate.sh` **
+- **Use the `can_activate.sh`  script **
 
 Disconnect all CAN modules.
 

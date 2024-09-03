@@ -1,4 +1,5 @@
 # AgileX Robotic Arm
+ [CN](README.MD)
 
 ## Installation
 

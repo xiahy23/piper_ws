@@ -1,4 +1,5 @@
 # agx 机械臂
+ [EN](README(EN).md)
 
 ## 安装方法
 

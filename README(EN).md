@@ -23,7 +23,7 @@ First, you need to set up the shell script parameters.
 
 ##### PC with Only One USB-to-CAN Module Inserted
 
-- **Use the `can_activate.sh` script **
+- ##### Use the `can_activate.sh`  
 
 Directly run:
 
@@ -33,8 +33,7 @@ bash can_activate.sh can0 1000000
 
 ##### PC with Multiple USB-to-CAN Modules Inserted
 
-- **Use the `can_activate.sh`  script **
-
+- ##### Use the `can_activate.sh`  script
 Disconnect all CAN modules.
 
 Only connect the CAN module linked to the robotic arm to the PC, and then run the script.
@@ -63,7 +62,7 @@ Then run`ifconfig` to check if `can_piper` appears. If it does, the CAN module h
 
 For four robotic arms, which means two pairs of master-slave robotic arms:
 
-- **Use the `can_config.sh` script here**
+- ##### Use the `can_config.sh` script here
 
 In the `can_config.sh` , set the `EXPECTED_CAN_COUNT` parameter to `2`, as four robotic arms use two CAN modules.
 

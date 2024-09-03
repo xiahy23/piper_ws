@@ -6,7 +6,7 @@ Test:
 
 |PYTHON |STATE|
 |---|---|
-|![foxy](https://img.shields.io/badge/ros-foxy-blue.svg)|![Pass](https://img.shields.io/badge/Pass-blue.svg)|
+|![noeti](https://img.shields.io/badge/ros-noetic-blue.svg)|![Pass](https://img.shields.io/badge/Pass-blue.svg)|
 
 ## 安装方法
 

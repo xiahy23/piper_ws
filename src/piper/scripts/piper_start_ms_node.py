@@ -42,7 +42,7 @@ class C_PiperRosNode():
         else: 
             rospy.loginfo("未找到can_port参数,请输入 _can_port:=can0 类似的格式")
             exit(0)
-        # 模式，模式为0的时候，才能够控制从臂
+        # 模式，模式为1的时候，才能够控制从臂
         self.mode = 0
         if rospy.has_param('~mode'):
             self.mode = rospy.get_param("~mode")
@@ -59,7 +59,7 @@ class C_PiperRosNode():
         rospy.loginfo("%s is %s", rospy.resolve_name('~auto_enable'), self.auto_enable)
         # publish
         self.joint_std_pub_puppet = rospy.Publisher('/puppet/joint_states', JointState, queue_size=1)
-        if(self.mode != 0):
+        if(self.mode == 0):
             self.joint_std_pub_master = rospy.Publisher('/master/joint_states', JointState, queue_size=1)
         self.arm_status_pub = rospy.Publisher('/puppet/arm_status', PiperStatusMsg, queue_size=1)
         self.end_pose_pub = rospy.Publisher('/puppet/end_pose', Pose, queue_size=1)
@@ -81,7 +81,7 @@ class C_PiperRosNode():
         self.piper = C_PiperInterface(can_name=self.can_port)
         self.piper.ConnectPort()
 
-        if(self.mode == 0):
+        if(self.mode == 1):
             sub_pos_th = threading.Thread(target=self.SubPosThread)
             sub_joint_th = threading.Thread(target=self.SubJointThread)
             sub_enable_th = threading.Thread(target=self.SubEnableThread)
@@ -148,7 +148,7 @@ class C_PiperRosNode():
             self.PublishSlaveArmJointAndGripper()
             self.PublishSlaveArmState()
             self.PublishSlaveArmEndPose()
-            if(self.mode != 0):
+            if(self.mode == 0):
                 self.PublishMasterArmJointAndGripper()
 
             rate.sleep()

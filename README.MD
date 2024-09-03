@@ -173,8 +173,8 @@ roslaunch piper start_single_piper_rviz.launch
 
 ```xml
 <launch>
-  <!-- 定义 mode 参数，默认值为 1,读取主从臂的消息，并转发到ROS -->
-  <arg name="mode" default="1" />
+  <!-- 定义 mode 参数，默认值为 0,读取主从臂的消息，并转发到ROS -->
+  <arg name="mode" default="0" />
   <arg name="auto_enable" default="true" />
   <!-- 启动左侧机械臂节点 -->
     <node name="$(anon piper_left)" pkg="piper" type="piper_start_ms_node.py" output="screen">
@@ -200,7 +200,7 @@ roslaunch piper start_single_piper_rviz.launch
 
 ```shell
 # 采集数据时，读取主从臂的消息，此处auto_enable参数设定可去掉
-roslaunch piper start_ms_piper.launch mode:=1 auto_enable:=true
+roslaunch piper start_ms_piper.launch mode:=0 auto_enable:=true
 ```
 
 然后执行
@@ -227,7 +227,7 @@ rostopic list
 
 ```shell
 # 控制两条从臂，此处auto_enable参数设定可去掉
-roslaunch piper start_ms_piper.launch mode:=0 auto_enable:=true
+roslaunch piper start_ms_piper.launch mode:=1 auto_enable:=true
 ```
 
 然后执行

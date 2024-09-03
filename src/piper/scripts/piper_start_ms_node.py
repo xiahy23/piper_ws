@@ -59,6 +59,7 @@ class C_PiperRosNode():
         rospy.loginfo("%s is %s", rospy.resolve_name('~auto_enable'), self.auto_enable)
         # publish
         self.joint_std_pub_puppet = rospy.Publisher('/puppet/joint_states', JointState, queue_size=1)
+        # 默认模式为0，读取主从臂消息
         if(self.mode == 0):
             self.joint_std_pub_master = rospy.Publisher('/master/joint_states', JointState, queue_size=1)
         self.arm_status_pub = rospy.Publisher('/puppet/arm_status', PiperStatusMsg, queue_size=1)
@@ -80,7 +81,7 @@ class C_PiperRosNode():
 
         self.piper = C_PiperInterface(can_name=self.can_port)
         self.piper.ConnectPort()
-
+        # 模式为1的时候，订阅控制消息
         if(self.mode == 1):
             sub_pos_th = threading.Thread(target=self.SubPosThread)
             sub_joint_th = threading.Thread(target=self.SubJointThread)
@@ -148,6 +149,7 @@ class C_PiperRosNode():
             self.PublishSlaveArmJointAndGripper()
             self.PublishSlaveArmState()
             self.PublishSlaveArmEndPose()
+            # 模式为0的时候，发布主臂消息
             if(self.mode == 0):
                 self.PublishMasterArmJointAndGripper()
 

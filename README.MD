@@ -1,5 +1,7 @@
 # agx 机械臂(noetic)
 
+[EN](README(EN).md)
+
 ![ubuntu](https://img.shields.io/badge/Ubuntu-20.04-orange.svg)
 
 Test:

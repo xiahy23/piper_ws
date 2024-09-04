@@ -1,5 +1,4 @@
 # agx 机械臂(noetic)
-[EN](README(EN).MD)
 
 [EN](README(EN).md)
 

@@ -1,4 +1,4 @@
-# AgileX Robotic Arm (noetic)
+# AgileX Robotic Arm
 
 [CN](README.MD)
 
@@ -32,7 +32,7 @@ First, you need to set up the shell script parameters.
 
 ##### PC with Only One USB-to-CAN Module Inserted
 
-- ##### Use the `can_activate.sh` 
+- ##### Use the `can_activate.sh`  
 
 Directly run:
 
@@ -42,7 +42,7 @@ bash can_activate.sh can0 1000000
 
 ##### PC with Multiple USB-to-CAN Modules Inserted
 
-- ##### Use the `can_activate.sh` 
+- ##### Use the `can_activate.sh`  script
 
 Disconnect all CAN modules.
 
@@ -72,7 +72,7 @@ Then run`ifconfig` to check if `can_piper` appears. If it does, the CAN module h
 
 For four robotic arms, which means two pairs of master-slave robotic arms:
 
-- **Use the `can_config.sh` script here**
+- ##### Use the `can_config.sh` script here
 
 In the `can_config.sh` , set the `EXPECTED_CAN_COUNT` parameter to `2`, as four robotic arms use two CAN modules.
 
@@ -104,9 +104,11 @@ Then execute `bash can_config.sh` and check the terminal output to see if the ac
 
 Afterward, run `ifconfig` to verify if `can_left` and `can_right` appear. If they do, the CAN modules have been successfully configured.
 
-#### Running the Node
+### Running the Node
 
-Node name:`piper_ctrl_single_node.py`
+#### Single Robotic Arm
+
+Node name: `piper_ctrl_single_node.py`
 
 param
 
@@ -175,14 +177,14 @@ roslaunch piper start_single_piper_rviz.launch
 
 ##### Read master-slave arm messages without controlling the slave arm
 
-`start_ms_piper.launch`：
+`start_ms_piper.launch` 
 
 ```xml
 <launch>
   <!-- Define the `mode` parameter, with a default value of `0`. This mode will read the master-slave arm messages and forward them to ROS. -->
   <arg name="mode" default="0" />
   <arg name="auto_enable" default="true" />
-   <!-- Start the left-side robotic arm node -->
+  <!-- Start the left-side robotic arm node -->
     <node name="$(anon piper_left)" pkg="piper" type="piper_start_ms_node.py" output="screen">
       <param name="can_port" value="can_left" />
       <param name="mode" value="$(arg mode)" />
@@ -205,7 +207,7 @@ roslaunch piper start_single_piper_rviz.launch
 Start the node, mainly using `launch` to start both the left and right side arms.
 
 ```shell
-# When collecting data, read the master-slave arm messages. In this case, the `auto_enable` parameter setting can be removed.
+# When collecting data, read the master-slave arm messages. In this case, the `auto_enable` parameter setting can be omitted.
 roslaunch piper start_ms_piper.launch mode:=0 auto_enable:=true
 ```
 
@@ -253,9 +255,9 @@ There are several topics:
 /puppet/joint_right
 ```
 
-`/enable_flag`用来使能机械臂，launch里默认打开自动使能，如果关闭，给这个topic 发送true，令其使能
+`/enable_flag` is used to enable the robotic arm. By default, automatic enabling is turned on in the `launch` file. If you want to disable automatic enabling, send `true` to this topic to enable the arm.
 
-其中，`/master/joint_left`、`/master/joint_right`是用来外部控制的topic，进而控制从臂
+The topics `/master/joint_left` and `/master/joint_right` are used for external control, which in turn controls the slave arms.
 
 **How to verify enabling without terminal output: After sending the enable message, manually move the robotic arm. If the joints cannot be moved, it indicates that the joints are powered and enabling was successful.**
 
@@ -314,7 +316,7 @@ int32 mode2
 
 ## Simulation
 
-`display_xacro.launch` 打开rviz
+`display_xacro.launch` open rviz
 
 After running, the `/joint_states` topic will be published. You can view it by /joint_states:
 

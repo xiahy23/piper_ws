@@ -9,3 +9,4 @@ src/piper/backup
 *.7z
 *.zip
 *.tar
+MUJOCO_LOG.TXT

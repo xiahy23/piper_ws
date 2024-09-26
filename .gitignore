@@ -10,3 +10,4 @@ src/piper/backup
 *.zip
 *.tar
 MUJOCO_LOG.TXT
+analytical_solution

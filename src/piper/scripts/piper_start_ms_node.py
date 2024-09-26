@@ -54,7 +54,7 @@ class C_PiperRosNode():
         # 是否自动使能，默认不自动使能，只有模式为0的时候才能够被设置为自动使能
         self.auto_enable = False
         if rospy.has_param('~auto_enable'):
-            if(rospy.get_param("~auto_enable") and self.mode == 0):
+            if(rospy.get_param("~auto_enable") and self.mode == 1):
                 self.auto_enable = True
         rospy.loginfo("%s is %s", rospy.resolve_name('~auto_enable'), self.auto_enable)
         # publish
@@ -118,7 +118,7 @@ class C_PiperRosNode():
             # self.piper.ArmParamEnquiryAndConfig(1,0,2,0,3)
             # self.piper.MasterSlaveConfig(0x00, 0x00, 0x00, 0x00)
             # self.piper.SearchMotorMaxAngleSpdAccLimit(6,0x01)
-            if(self.auto_enable and self.mode == 0):
+            if(self.auto_enable and self.mode == 1):
                 while not (enable_flag):
                     elapsed_time = time.time() - start_time
                     print("--------------------")

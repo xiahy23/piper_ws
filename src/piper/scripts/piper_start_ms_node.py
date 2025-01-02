@@ -14,6 +14,7 @@ from std_msgs.msg import Bool
 import time
 import threading
 import argparse
+import math
 from piper_sdk import *
 from piper_sdk import C_PiperInterface
 from piper_msgs.msg import PiperStatusMsg, PosCmd
@@ -187,6 +188,9 @@ class C_PiperRosNode():
         roll = self.piper.GetArmEndPoseMsgs().end_pose.RX_axis/1000
         pitch = self.piper.GetArmEndPoseMsgs().end_pose.RY_axis/1000
         yaw = self.piper.GetArmEndPoseMsgs().end_pose.RZ_axis/1000
+        roll = math.radians(roll)
+        pitch = math.radians(pitch)
+        yaw = math.radians(yaw)
         quaternion = quaternion_from_euler(roll, pitch, yaw)
         endpos.orientation.x = quaternion[0]
         endpos.orientation.y = quaternion[1]
@@ -258,25 +262,26 @@ class C_PiperRosNode():
         Args:
             pos_data (): 
         """
+        factor = 180 / 3.1415926
+        x = round(pos_data.x*1000) * 1000
+        y = round(pos_data.y*1000) * 1000
+        z = round(pos_data.z*1000) * 1000
+        rx = round(pos_data.roll*1000*factor) 
+        ry = round(pos_data.pitch*1000*factor)
+        rz = round(pos_data.yaw*1000*factor)
         rospy.loginfo("Received PosCmd:")
-        rospy.loginfo("x: %f", pos_data.x)
-        rospy.loginfo("y: %f", pos_data.y)
-        rospy.loginfo("z: %f", pos_data.z)
-        rospy.loginfo("roll: %f", pos_data.roll)
-        rospy.loginfo("pitch: %f", pos_data.pitch)
-        rospy.loginfo("yaw: %f", pos_data.yaw)
+        rospy.loginfo("x: %f", x)
+        rospy.loginfo("y: %f", y)
+        rospy.loginfo("z: %f", z)
+        rospy.loginfo("roll: %f", rx)
+        rospy.loginfo("pitch: %f", ry)
+        rospy.loginfo("yaw: %f", rz)
         rospy.loginfo("gripper: %f", pos_data.gripper)
         rospy.loginfo("mode1: %d", pos_data.mode1)
         rospy.loginfo("mode2: %d", pos_data.mode2)
-        x = round(pos_data.x*1000)
-        y = round(pos_data.y*1000)
-        z = round(pos_data.z*1000)
-        rx = round(pos_data.roll*1000)
-        ry = round(pos_data.pitch*1000)
-        rz = round(pos_data.yaw*1000)
         if(self.GetEnableFlag()):
             self.piper.MotionCtrl_1(0x00, 0x00, 0x00)
-            self.piper.MotionCtrl_2(0x01, 0x02, 50)
+            self.piper.MotionCtrl_2(0x01, 0x00, 50)
             self.piper.EndPoseCtrl(x, y, z, 
                                     rx, ry, rz)
             gripper = round(pos_data.gripper*1000*1000)

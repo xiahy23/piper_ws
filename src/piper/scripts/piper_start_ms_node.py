@@ -182,9 +182,9 @@ class C_PiperRosNode():
     def PublishSlaveArmEndPose(self):
         # 末端位姿
         endpos = PoseStamped()
-        endpos.position.x = self.piper.GetArmEndPoseMsgs().end_pose.X_axis/1000000
-        endpos.position.y = self.piper.GetArmEndPoseMsgs().end_pose.Y_axis/1000000
-        endpos.position.z = self.piper.GetArmEndPoseMsgs().end_pose.Z_axis/1000000
+        endpos.pose.position.x = self.piper.GetArmEndPoseMsgs().end_pose.X_axis/1000000
+        endpos.pose.position.y = self.piper.GetArmEndPoseMsgs().end_pose.Y_axis/1000000
+        endpos.pose.position.z = self.piper.GetArmEndPoseMsgs().end_pose.Z_axis/1000000
         roll = self.piper.GetArmEndPoseMsgs().end_pose.RX_axis/1000
         pitch = self.piper.GetArmEndPoseMsgs().end_pose.RY_axis/1000
         yaw = self.piper.GetArmEndPoseMsgs().end_pose.RZ_axis/1000
@@ -192,12 +192,12 @@ class C_PiperRosNode():
         pitch = math.radians(pitch)
         yaw = math.radians(yaw)
         quaternion = quaternion_from_euler(roll, pitch, yaw)
-        endpos.orientation.x = quaternion[0]
-        endpos.orientation.y = quaternion[1]
-        endpos.orientation.z = quaternion[2]
-        endpos.orientation.w = quaternion[3]
+        endpos.pose.orientation.x = quaternion[0]
+        endpos.pose.orientation.y = quaternion[1]
+        endpos.pose.orientation.z = quaternion[2]
+        endpos.pose.orientation.w = quaternion[3]
         # 为末端位姿增加时间戳
-        endpos.header.stamp = rospy.Time.now()
+        endpos.pose.header.stamp = rospy.Time.now()
         self.end_pose_pub.publish(endpos)
     
     def PublishSlaveArmJointAndGripper(self):
